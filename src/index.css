@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  /* Matching your EWB Club colors and portfolio aesthetic */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-deep-forest: #1B4332;
+  --color-emerald: #2D6A4F;
+  --color-neon-green: #2ecc71;
+}
+
+/* Base Setup */
+html {
+  scroll-behavior: smooth;
+  cursor: none; /* Required for the Custom Cursor component */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-deep-forest);
+  color: #ffffff;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Global 3D Perspective */
+#root {
+  perspective: 1200px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The Isometric Content Wrapper */
+#content-tilt-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transform: rotateX(5deg) rotateY(-5deg);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* High-Visibility Custom Cursor */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-neon-green);
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 0 10px var(--color-neon-green);
+}
+
+.cursor-outline {
+  width: 35px;
+  height: 35px;
+  border: 1.5px solid var(--color-neon-green);
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  z-index: 9998;
+  pointer-events: none;
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+
+/* Glassmorphism Components */
+.glass-nav {
+  background: rgba(27, 67, 50, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+  transition: all 0.5s ease;
+}
+
+.glass-card:hover {
+  transform: translateZ(50px) rotateY(10deg); /* 3D "Pop-out" effect */
+  box-shadow: 0 25px 50px rgba(46, 204, 113, 0.3);
+  border-color: var(--color-neon-green);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotateX(0); }
+  50% { transform: translateY(-15px) rotateX(2deg); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Text Gradient for Hero */
+.text-gradient {
+  background: linear-gradient(to right, #ffffff, var(--color-neon-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* UI Cleanup */
+footer {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+/* Navbar Link Interactions */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-neon-green);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
